@@ -3,7 +3,7 @@
 // (Three.js 0.149.0) بتتخزن runtime بعد أول تحميل وتتقدم cache-first بعد كده،
 // فاللعبة تشتغل أوفلاين بعد أول مرة. أول مرة يحتاج إنترنت.
 // إصلاح 2026-12-06: إضافة تخزين runtime للـCDN (كان الأوفلاين بيفشل رغم ادعاء PWA) + رفع إصدار الكاش.
-const CACHE = 'pharaoh-curse-3d-v5';
+const CACHE = 'pharaoh-curse-3d-v6';
 const CDN_CACHE = 'pharaoh-curse-3d-cdn-v1';
 const KEEP = [CACHE, CDN_CACHE];
 const CORE = ['./', './index.html'];
