@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon.svg">
 <meta name="description" content="لعنة الفرعون | Pharaoh's Curse 3D — مشروع عربي في المتصفح (لعبة 3D)">
@@ -45,7 +46,18 @@ button:disabled{opacity:.4}
 .sh button{font-size:14px;padding:5px 10px;margin-top:4px}
 .dn{position:fixed;font-weight:bold;pointer-events:none;z-index:9;text-shadow:0 0 3px #000,0 1px 2px #000;font-size:16px;opacity:0}
 .k{display:inline-block;background:#3a1e05;border:1px solid #ffd35a;border-radius:6px;padding:0 7px;margin:0 2px}
-</style></head><body>
+</style>
+<style>/* muse sim-fix #2: loading screen (pure CSS, no external assets) */
+#muse-loader{position:fixed;inset:0;z-index:99999;background:#0b1020;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-family:Tahoma,Arial,sans-serif;text-align:center;padding:20px}
+#muse-loader .muse-spin{width:46px;height:46px;border-radius:50%;border:5px solid rgba(255,255,255,.2);border-top-color:#ffd35a;animation:muse-spin .9s linear infinite}
+#muse-loader .muse-t{font-size:18px;font-weight:700}
+#muse-loader .muse-s{font-size:13px;opacity:.75}
+@keyframes muse-spin{to{transform:rotate(360deg)}}
+</style>
+</head><body>
+<div id="muse-loader" role="status" aria-label="جارٍ التحميل"><div class="muse-spin"></div><div class="muse-t">جارٍ التحميل…</div><div class="muse-s">أول مرة يحتاج إنترنت لتحميل مكتبات 3D</div></div>
+<script>window.__museHideLoader=function(){var e=document.getElementById('muse-loader');if(e)e.style.display='none';};setTimeout(window.__museHideLoader,20000);</script>
+
 <div id="hud">
  <div class="bar" id="hpb"><i></i></div><div class="bar" id="xpb"><i></i></div>
  <div id="tm">0:00</div><div id="st"></div>
@@ -70,8 +82,7 @@ button:disabled{opacity:.4}
 <div class="ov" id="lvl"><h2>⭐ ارتقيت! اختار قوة</h2><div class="cards" id="cards"></div></div>
 <div class="ov" id="pause"><h2>⏸ إيقاف مؤقت</h2><button id="resume">كمّل</button><br><button id="quit" style="font-size:15px">انسحب</button></div>
 <div class="ov" id="end"><h1 id="et"></h1><div id="es" class="sub" style="line-height:1.9;font-size:18px"></div><button id="endless" style="margin-bottom:10px;display:none">♾ كمّل بلا نهاية (زعماء أصعب)</button><br><button id="share" style="margin-bottom:10px">📤 شارك نتيجتك</button> <button id="shareimg" style="margin-bottom:10px">📷 صورة النتيجة</button><br><button class="big" id="again">جولة جديدة</button></div>
-<script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
-<script>
+<script>window.__museBoot=function(){
 "use strict";
 const $=id=>document.getElementById(id);
 const Q=new URLSearchParams(location.search);
@@ -611,6 +622,9 @@ window.__sim=function(sec,opt){if(Q.has('daily'))DAILY=true;startRun();S.auto=tr
  catch(e){err=e.stack||String(e)}
  if(S.state!=='end'){S.auto=false;hud()}render();return{evo:JSON.stringify(P.evo),pets:P.pets.length,map:S.map,state:S.state,won:S.won,endless:!!S.endless,eb:S.eb,mod:S.mod,coins:SAVE.coins,t:Math.round(S.t),lvl:P.lvl,kills:S.kills,hp:Math.round(P.hp),en:enemies.length,boss:!!S.bossE,log,err,gems:gems.length,calls:renderer.info.render.calls,tris:renderer.info.render.triangles}};
 if(TEST&&Q.get('sim')){window.addEventListener('load',()=>{setTimeout(()=>{let r;try{r=window.__sim(+Q.get('sim'))}catch(e){r={err:String(e.stack)}}const d=document.createElement('pre');d.id='out';d.textContent=JSON.stringify(r);document.body.appendChild(d);document.title='DONE'},300)})}
+};</script>
+<script>/* muse sim-fix #2: lazy-load Three.js after first paint */
+(function(){function go(){var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';s.onload=function(){try{window.__museBoot()}catch(e){console.error(e)}if(window.__museHideLoader)window.__museHideLoader();};s.onerror=function(){if(window.__museHideLoader)window.__museHideLoader();};document.head.appendChild(s);}requestAnimationFrame(function(){requestAnimationFrame(go)});})();
 </script><!-- muse-fix: localStorage export/import -->
 <div style="margin:12px;text-align:center">
  <button onclick="museExportLS()">تصدير البيانات</button>
