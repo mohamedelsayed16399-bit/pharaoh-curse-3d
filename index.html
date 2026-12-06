@@ -315,12 +315,13 @@ function killE(e){
  dropGem(e.x,e.z,d.xp*(e.elite?4:1));
  if(e.elite)dropChest(e.x,e.z);
  if(R()<.18)dropCoin(e.x,e.z,1);
- if(R()<.012)dropHeart(e.x,e.z);if(R()<.006)dropMag(e.x,e.z);
+ if(R()<.012)dropHeart(e.x,e.z);if(R()<.006)dropMag(e.x,e.z);if(R()<.01)dropRelic(e.x,e.z);
  burst(e.x,.8,e.z,e.type==='golem'?14:6,e.type==='mummy'?0xe4d3a8:0xffb040,4)}
 function dropGem(x,z,v){addPick('gem',x,z,v,v>=10?0xff6bd6:v>=3?0x5ac8ff:0x7dff9a,v>=10?.5:v>=3?.38:.28)}
 function dropCoin(x,z,v){addPick('coin',x,z,v,0xffd24a,.3)}
 function dropHeart(x,z){addPick('heart',x,z,30,0xff4a5a,.45)}
 function dropMag(x,z){addPick('mag',x,z,0,0x7de0ff,.45)}
+function dropRelic(x,z){addPick('relic',x,z,15,0xffd24a,.5)}
 function dropChest(x,z){const m=new THREE.Group();part(m,GEO.box,mat(0x8a4a10,0x2a1000),1.4,.8,.9,0,.4,0);part(m,GEO.box,mat(0xffd24a,0x8a6a00),1.5,.25,1,0,.9,0);
  m.position.set(x,0,z);scene.add(m);gems.push({k:'chest',x,z,v:0,m,t:0,fly:false,r:1.3})}
 function addPick(k,x,z,v,c,s){const m=new THREE.Mesh(k==='coin'?GEO.cyl:GEO.oct,new THREE.MeshBasicMaterial({color:c}));
@@ -474,7 +475,8 @@ function updatePickups(dt){
    if(g.k==='gem'){addXP(g.v);snd(900+Math.min(600,g.v*30),.06,'sine',.03,1.2,'gem')}
    else if(g.k==='coin'){S.coins+=g.v;snd(1300,.08,'square',.03,1.1,'coin')}
    else if(g.k==='heart'){P.hp=Math.min(P.mhp,P.hp+P.mhp*.3);snd(500,.3,'sine',.06,1.8);dnum(P.x,P.z,'+صحة',false)}
-   else if(g.k==='mag'){for(const o of gems)o.fly=true;banner('مغناطيس! كل الغنائم ليك');snd(400,.4,'sine',.06,2)}}}}
+   else if(g.k==='mag'){for(const o of gems)o.fly=true;banner('مغناطيس! كل الغنائم ليك');snd(400,.4,'sine',.06,2)}
+   else if(g.k==='relic'){S.coins+=g.v;banner('🏺 أثر ذهبي! +15 عملة');snd(1000,.35,'triangle',.08,1.6);dnum(P.x,P.z,'+15 🪙',false)}}}}
 function useUlt(){if(!S||S.state!=='play'||(S.rage||0)<100)return;S.rage=0;P.inv=Math.max(P.inv,1.6);P.hp=Math.min(P.mhp,P.hp+P.mhp*.15);
  for(let k=0;k<4;k++)ringFx(P.x,P.z,10+k*9,k%2?0xffffff:0xffd24a,.5+k*.15);burst(P.x,1,P.z,60,0xffd24a,16);S.shake=1.4;snd(150,.9,'sawtooth',.12,3);snd(900,.6,'triangle',.08,.3);banner('☀ غضب رع!');
  const dm=pdmg(110+5*P.lvl);for(const e of enemies.slice()){if(e.dead)continue;const d=Math.hypot(e.x-P.x,e.z-P.z);if(d<34){hurtE(e,e.boss?dm*2:dm,(e.x-P.x)/(d||1)*3,(e.z-P.z)/(d||1)*3)}}
