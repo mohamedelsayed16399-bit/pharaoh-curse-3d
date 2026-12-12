@@ -10,7 +10,10 @@
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
 html,body{margin:0;height:100%;background:#120a05;overflow:hidden;font-family:Tahoma,"Segoe UI",Arial,sans-serif;color:#f6e7c1;touch-action:none}
 canvas{display:block;position:fixed;inset:0;width:100%;height:100%}
-.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:center;flex-direction:column;background:rgba(10,5,2,.78);z-index:20;text-align:center;padding:12px;overflow:auto}
+.ov{position:fixed;inset:0;display:none;align-items:center;justify-content:flex-start;flex-direction:column;background:rgba(10,5,2,.78);z-index:20;text-align:center;padding:12px;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;padding-top:calc(12px + env(safe-area-inset-top));padding-bottom:calc(12px + env(safe-area-inset-bottom))}
+.ov>*{flex-shrink:0}
+.ov>:first-child{margin-top:auto}
+.ov>:last-child{margin-bottom:auto}
 .ov.on{display:flex}
 h1{font-size:clamp(30px,7vw,60px);margin:0 0 4px;color:#ffd35a;text-shadow:0 0 24px #e08a1e,0 3px 0 #6b3a05}
 h2{color:#ffd35a;margin:6px 0}
